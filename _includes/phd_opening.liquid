@@ -1,0 +1,20 @@
+{% assign phd = site.data.phd %}
+{% assign today = site.time | date: '%Y-%m-%d' %}
+{% if phd.open and today <= phd.deadline %}
+  {% case include.location %}
+    {% when 'home' %}
+<span class="about-phd-opening d-block mb-1" data-phd-deadline="{{ phd.deadline }}">
+  I am recruiting one <a href="{{ phd.url | escape }}">PhD student</a> to join me at Bath in {{ phd.start | date: '%B %Y' }}.
+  Apply by <time datetime="{{ phd.deadline }}">{{ phd.deadline | date: '%d %b %Y' }}</time>.
+</span>
+    {% when 'research' %}
+<p data-phd-deadline="{{ phd.deadline }}">Related PhD project · <a href="{{ phd.url | escape }}">{{ phd.title | escape }}</a></p>
+    {% when 'opportunities' %}
+<section class="opportunities-phd" aria-labelledby="phd-opportunities-{{ phd.start | date: '%Y' }}" data-phd-deadline="{{ phd.deadline }}">
+  <h2 id="phd-opportunities-{{ phd.start | date: '%Y' }}">PhD opening · <a href="{{ phd.url | escape }}">{{ phd.title | escape }}</a></h2>
+  <p>University of Bath · <time datetime="{{ phd.start | date: '%Y-%m' }}">{{ phd.start | date: '%B %Y' }}</time> entry · <strong>Apply by <time datetime="{{ phd.deadline }}">{{ phd.deadline | date: '%d %B %Y' }}</time></strong></p>
+  <p>UK and international applicants can apply for a competitive studentship covering <strong>full tuition fees and a stipend</strong>.</p>
+  <p class="opportunities-phd-note">Applications may close early.</p>
+</section>
+  {% endcase %}
+{% endif %}

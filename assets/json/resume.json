@@ -2,11 +2,9 @@
   "basics": {
     "name": "Dr. Jialin Yu",
     "image": "",
-    "email": "yu.jialin@outlook.com",
+    "email": "jy2209@bath.ac.uk",
     "research interest": "machine learning, generalisation, trustworthiness, and robustness",
     "location": {
-      "address": "Wessex House, 9.16, University of Bath",
-      "postalCode": "BA2 7AY",
       "city": "Bath",
       "countryCode": "United Kingdom"
     }
@@ -16,7 +14,7 @@
       "name": "University of Bath",
       "location": "Bath, UK",
       "url": "https://www.bath.ac.uk/",
-      "position": "Assistant Professor",
+      "position": "Assistant Professor of Artificial Intelligence",
       "summary": "Department of Computer Science",
       "startDate": "2026-10",
       "endDate": ""
@@ -35,14 +33,22 @@
       "location": "Oxford, UK",
       "url": "https://www.stcatz.ox.ac.uk/",
       "position": "Stipendiary Lecturer in Computer Science",
-      "startDate": "2025-10",
+      "startDate": "2026-10",
       "endDate": ""
+    },
+    {
+      "name": "St Catherine's College, University of Oxford",
+      "location": "Oxford, UK",
+      "url": "https://www.stcatz.ox.ac.uk/",
+      "position": "Non-Stipendiary Lecturer in Computer Science",
+      "startDate": "2025-10",
+      "endDate": "2026-09"
     },
     {
       "name": "Christ Church, University of Oxford",
       "location": "Oxford, UK",
       "url": "https://www.chch.ox.ac.uk/",
-      "position": "Postdoctoral Research Fellow",
+      "position": "Non-stipendiary Junior Research Fellow",
       "startDate": "2025-10",
       "endDate": "2026-10"
     },

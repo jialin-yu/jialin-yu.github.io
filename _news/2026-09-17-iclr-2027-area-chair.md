@@ -1,6 +1,8 @@
 ---
 layout: post
+title: Area Chair for ICLR 2027
 date: 2026-09-17 00:00:00+0000
+permalink: /news/iclr2027_area_chair/
 inline: true
 related_posts: false
 ---

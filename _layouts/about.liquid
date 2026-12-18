@@ -2,19 +2,7 @@
 layout: default
 ---
 <div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
+  <header class="post-header about-header">
     {% if page.profile %}
       <div class="profile about-profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
         {% if page.profile.image %}
@@ -22,13 +10,12 @@ layout: default
           {% if page.profile.image_circular %}
             {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
           {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
+            {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
           {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
+          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.22 }}px, (min-width: 576px) 22vw, 10rem{% endcapture %}
+          {% capture profile_name %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
           {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
+            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=profile_name
             cache_bust=true
           %}
         {% endif %}
@@ -37,14 +24,38 @@ layout: default
         {% endif %}
       </div>
     {% endif %}
+    <div class="about-identity">
+      <div class="about-heading">
+        <h1 class="post-title">
+          {% if site.title == 'blank' %}
+            <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+            {{ site.last_name }}
+          {% else %}
+            {{ site.title }}
+          {% endif %}
+        </h1>
+        {% if page.social %}
+          <div class="profile-links" role="group" aria-label="Professional profiles">
+            {% include social.liquid %}
+          </div>
+        {% endif %}
+      </div>
+      <p class="about-position">{{ page.subtitle }}</p>
+      {% if page.affiliation %}
+        <div class="about-affiliation">{{ page.affiliation | markdownify }}</div>
+      {% endif %}
+    </div>
+  </header>
 
+  <article>
     <div class="clearfix">{{ content }}</div>
 
     <!-- News -->
     {% if page.news and site.announcements and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="mb-0">News</h2>
+        <a href="{{ '/news/' | relative_url }}">View all news <span aria-hidden="true" class="text-reset">→</span></a>
+      </div>
       {% include news.liquid limit=true %}
     {% endif %}
 
@@ -64,11 +75,8 @@ layout: default
       {% include selected_papers.liquid %}
     {% endif %}
 
-    <!-- Social -->
-    {% if page.social %}
+    {% if page.social and site.contact_note != blank %}
       <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
         <div class="contact-note">{{ site.contact_note }}</div>
       </div>
     {% endif %}

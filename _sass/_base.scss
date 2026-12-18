@@ -40,12 +40,29 @@ table.table a {
   color: var(--global-theme-color);
 
   &:hover {
-    color: var(--global-theme-color);
+    color: var(--global-hover-color);
     text-decoration: underline;
   }
 
   &:hover:after :not(.nav-item.dropdown) {
     width: 100%;
+  }
+}
+
+.news .table {
+  color: var(--global-text-color);
+
+  th {
+    color: var(--global-text-color-light);
+    white-space: nowrap;
+    padding-right: 0.75rem;
+  }
+
+  @media (max-width: 575px) {
+    th {
+      font-size: 0.875rem;
+      line-height: 1.5rem;
+    }
   }
 }
 

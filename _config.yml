@@ -6,10 +6,8 @@ title: blank # the website title (if blank, full name will be used instead)
 first_name: Jialin
 middle_name: 
 last_name: Yu
-contact_note: >
-  The best way to contact me is always via email.
-description: > # the ">" symbol means to ignore newlines until "footer_text:"
-# A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+description: Jialin Yu is an Assistant Professor of Artificial Intelligence at the University of Bath, working on statistical foundations, generalisation and reliable AI.
+timezone: Europe/London
 footer_text: >
 # Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
 # Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
@@ -17,7 +15,7 @@ footer_text: >
 keywords: 
 # jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: bath-favicon.png # https://www.bath.ac.uk/assembly/1/assets/university-of-bath/images/favicon/favicon-32x32.png
 
 url: https://jialin-yu.github.io # the base hostname & protocol for your site
 baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
@@ -65,9 +63,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: /assets/img/jialin.png
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -95,7 +93,7 @@ lsi: false # produce an index for related posts
 
 # Pagination
 pagination:
-  enabled: true
+  enabled: false
 
 related_blog_posts:
   enabled: false
@@ -123,13 +121,7 @@ disqus_shortname: al-folio # put your disqus shortname
 # External sources.
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
-external_sources:
-  - name: medium.com
-    rss_url: https://medium.com/@al-folio/feed
-  - name: Google Blog
-    posts:
-      - url: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
-        published_date: 2024-05-14
+external_sources: []
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -151,13 +143,12 @@ collections:
     output: true
     permalink: /:collection/:title/
   projects:
-    output: true
+    output: false
     permalink: /:collection/:title/
 
 announcements:
   enabled: true
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  limit: 3
 
 latest_posts:
   enabled: false
@@ -184,6 +175,32 @@ kramdown:
 # Includes & excludes
 include: ["_pages", "_scripts"]
 exclude:
+  # Keep unused theme examples and the retired CV out of the generated site.
+  - _posts/
+  - _projects/
+  - _pages/blog.md
+  - _pages/cv.md
+  - _pages/dropdown.md
+  - _pages/projects.md
+  - _pages/publications.md
+  - _pages/repositories.md
+  - _pages/teaching.md
+  - legacy/
+  - assets/audio/epicaly-short-113909.mp3
+  - assets/bibliography/2018-12-22-distill.bib
+  - assets/html/relativity.html
+  - assets/img/prof_pic.jpg
+  - assets/img/prof_pic_color.png
+  - assets/img/publication_preview/
+  - assets/img/template_error.png
+  - assets/json/resume.json
+  - assets/json/table_data.json
+  - assets/jupyter/blog.ipynb
+  - assets/pdf/example_pdf.pdf
+  - assets/plotly/demo.html
+  - assets/video/pexels-engin-akyurt-6069112-960x540-30fps.mp4
+  - assets/video/tutorial_al_folio.mp4
+  - requirements.txt
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
@@ -243,7 +260,8 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  # exclude: ["robots.txt", "assets/js/search/*.js"]
+  # Sass already compresses main.css. Leave XML untouched by the HTML compressor.
+  exclude: ["assets/css/main.css", "feed.xml", "sitemap.xml"]
 
 # -----------------------------------------------------------------------------
 # Terser
@@ -258,7 +276,7 @@ terser:
 # -----------------------------------------------------------------------------
 
 jekyll-archives:
-  enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
+  enabled: []
   layouts:
     year: archive-year
     tag: archive-tag

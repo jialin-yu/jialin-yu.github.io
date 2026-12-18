@@ -1,3 +1,9 @@
+// A static build may still be served after the deadline has passed in Bath.
+document.querySelectorAll("[data-phd-deadline]").forEach((opening) => {
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/London" }).format(new Date());
+  if (today > opening.dataset.phdDeadline) opening.remove();
+});
+
 $(document).ready(function () {
   // add toggle functionality to abstract, award and bibtex buttons
   $("a.abstract").click(function () {

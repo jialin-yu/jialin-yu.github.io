@@ -2,9 +2,9 @@
 layout: page
 permalink: /people/
 title: Team
+meta_description: Current students, mentees and alumni who have worked with Jialin Yu at Bath, Oxford, Cambridge and UCL.
 nav: true
 nav_order: 7
-sitemap: false
 
 # Add confirmed current members below; category, affiliation, and year control
 # the roster grouping. A url is optional for a LinkedIn profile or personal site.
@@ -12,7 +12,7 @@ sitemap: false
 #   - name: Full Name
 #     category: PhD Students
 #     affiliation: University of Oxford
-#     year: "2026–now"
+#     year: "2026–present"
 #     url: https://example.com
 # alumni:
 #   - name: Full Name
@@ -22,8 +22,28 @@ current_members:
   - name: Bohang Sun
     category: PhD Students
     affiliation: University of Cambridge
-    year: "2026–now"
+    year: "2026–present"
     url: https://www.linkedin.com/in/bob-sun-b35108344/
+  - name: Cassius Rapajic
+    category: Undergraduate Students
+    affiliation: University of Bath
+    year: "2026–2027"
+    url: https://www.linkedin.com/in/cassius-rapajic/
+  - name: Martin Power
+    category: Undergraduate Students
+    affiliation: University of Bath
+    year: "2026–2027"
+    url: https://www.linkedin.com/in/martin-power-2869822a9/
+  - name: Christopher Wahlen
+    category: Undergraduate Students
+    affiliation: University of Bath
+    year: "2026–2027"
+    url: https://www.linkedin.com/in/christopher-wahlen-2aa052203/
+  - name: Morus Bowen
+    category: Undergraduate Students
+    affiliation: University of Bath
+    year: "2026–2027"
+    url: https://www.linkedin.com/in/morus-bowen/
 # Add confirmed mentees here using the same category, affiliation, year, and
 # optional url fields as current_members. For PhD mentees, use PhD Students.
 mentees:
@@ -45,6 +65,7 @@ msc_students:
           - name: Fabian Degen
             url: https://www.linkedin.com/in/fabiandegen/
           - name: Hongxin Zhen
+            url: https://www.linkedin.com/in/hongxin-zhen-8a313125b/
       - year: "2024–2025"
         students:
           - name: Thierry Blankenstein
@@ -163,7 +184,15 @@ undergraduate_students:
 }
 
 .team-cohort dd {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.28em;
   margin: 0;
+}
+
+.team-cohort .team-name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .team-cohort a {
@@ -199,7 +228,7 @@ undergraduate_students:
               {% for cohort in cohorts %}
                 <div class="team-cohort">
                   <dt>{{ cohort.name | escape }}</dt>
-                  <dd>{% for person in cohort.items %}{% assign person_url = person.url | default: person.website %}{% if person_url %}<a href="{{ person_url | escape }}">{{ person.name | escape }}</a>{% else %}{{ person.name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}.</dd>
+                  <dd>{% include team_names.liquid members=cohort.items %}</dd>
                 </div>
               {% endfor %}
             </dl>
@@ -228,7 +257,7 @@ undergraduate_students:
               {% for cohort in cohorts %}
                 <div class="team-cohort">
                   <dt>{{ cohort.name | escape }}</dt>
-                  <dd>{% for person in cohort.items %}{% assign person_url = person.url | default: person.website %}{% if person_url %}<a href="{{ person_url | escape }}">{{ person.name | escape }}</a>{% else %}{{ person.name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}.</dd>
+                  <dd>{% include team_names.liquid members=cohort.items %}</dd>
                 </div>
               {% endfor %}
             </dl>
@@ -268,7 +297,7 @@ undergraduate_students:
           {% for cohort in group.cohorts %}
             <div class="team-cohort">
               <dt>{{ cohort.year | escape }}</dt>
-              <dd>{% for student in cohort.students %}{% if student.url %}<a href="{{ student.url | escape }}">{{ student.name | escape }}</a>{% else %}{{ student.name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}.</dd>
+              <dd>{% include team_names.liquid members=cohort.students %}</dd>
             </div>
           {% endfor %}
         </dl>
@@ -287,7 +316,7 @@ undergraduate_students:
           {% for cohort in group.cohorts %}
             <div class="team-cohort">
               <dt>{{ cohort.year | escape }}</dt>
-              <dd>{% for student in cohort.students %}{% if student.url %}<a href="{{ student.url | escape }}">{{ student.name | escape }}</a>{% else %}{{ student.name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}.</dd>
+              <dd>{% include team_names.liquid members=cohort.students %}</dd>
             </div>
           {% endfor %}
         </dl>
@@ -306,7 +335,7 @@ undergraduate_students:
           {% for cohort in group.cohorts %}
             <div class="team-cohort">
               <dt>{{ cohort.year | escape }}</dt>
-              <dd>{% for student in cohort.students %}{% if student.url %}<a href="{{ student.url | escape }}">{{ student.name | escape }}</a>{% else %}{{ student.name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}.</dd>
+              <dd>{% include team_names.liquid members=cohort.students %}</dd>
             </div>
           {% endfor %}
         </dl>

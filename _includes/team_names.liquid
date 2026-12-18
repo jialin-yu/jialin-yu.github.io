@@ -1,0 +1,12 @@
+{%- for member in include.members -%}
+  {%- assign profile_url = member.url | default: member.website -%}
+  <span class="team-name">
+    {%- if profile_url -%}
+      <a href="{{ profile_url | escape }}">{{ member.name | escape }}</a>
+    {%- else -%}
+      {{ member.name | escape }}
+    {%- endif -%}
+    {%- if forloop.last -%}.{%- else -%},{%- endif -%}
+  </span>
+  {%- unless forloop.last %}{{ ' ' }}{% endunless -%}
+{%- endfor -%}

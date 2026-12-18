@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Opportunities
+meta_description: PhD opportunities, student projects, research visits and collaborations with Jialin Yu at the University of Bath, including contact details for Oxford students.
 permalink: /opportunities/
 nav: true
 nav_order: 8
@@ -54,37 +55,52 @@ html[data-theme="dark"] .opportunities-visiting {
   margin-bottom: 0.8rem;
 }
 
-.opportunities-phd-note {
+.opportunities-phd-note,
+.opportunities-reply-note {
   font-size: 0.9rem;
+  color: var(--global-text-color-light);
 }
 
-.opportunities-students ul {
+.opportunities-phd > p:last-child,
+.opportunities-students > p:last-child,
+.opportunities-visiting > p:last-child {
+  margin-bottom: 0;
+}
+
+.opportunities-contacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem 1.5rem;
   margin: 0;
-  padding-left: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.opportunities-contacts span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
 }
 </style>
 
-I am open to research collaborations and happy to advise on projects and mentor students. You can read more about my work on the [Research]({{ '/research/' | relative_url }}) page. Feel free to email me at `yu.jialin@outlook.com`. If you do not hear back, it may simply mean that our research interests are not closely aligned at the moment.
+For collaborations, project advice or mentoring, please take a look at my [research]({{ '/research/' | relative_url }}) before getting in touch.
 
-<section class="opportunities-phd" aria-labelledby="phd-opportunities-2027">
-  <h2 id="phd-opportunities-2027">PhD opportunity · October 2027 start</h2>
-  <p>I plan to recruit <strong>one PhD student</strong> through the <a href="https://www.bath.ac.uk/campaigns/university-research-studentship-award-ursa/">University Research Studentship Award (URSA)</a>. This competitive funding route is open to UK (Home) and international applicants.</p>
-  <p>For Computer Science, advertised projects have their own application deadlines; applications with a proposed research idea are considered while funding remains. The Faculty of Science opening date has not yet been announced, so please check the official URSA page for updates.</p>
-  <p class="opportunities-phd-note">If you are interested, please contact me at <a href="mailto:jy2209@bath.ac.uk">jy2209@bath.ac.uk</a>. Funding is subject to the University of Bath selection process.</p>
-</section>
+<ul class="opportunities-contacts">
+  <li><strong>Bath</strong> <a href="mailto:jy2209@bath.ac.uk">jy2209@bath.ac.uk</a><span>PhD enquiries, visits and collaborations</span></li>
+  <li><strong>Oxford</strong> <a href="mailto:jialin.yu@eng.ox.ac.uk">jialin.yu@eng.ox.ac.uk</a><span>Thesis projects for Oxford students</span></li>
+</ul>
+
+{% include phd_opening.liquid location="opportunities" %}
 
 <section class="opportunities-visiting" aria-labelledby="students-and-visitors-heading">
-  <h2 id="students-and-visitors-heading">Master's students, PhD students, and visiting researchers</h2>
-  <p>I am open to working with Master's and PhD students and to hosting visiting researchers for in-person projects in the Department of Computer Science at the University of Bath when our research interests align.</p>
-  <p>Depending on the project, there may also be opportunities to collaborate with Prof. <a href="https://eng.ox.ac.uk/people/philip-torr">Philip Torr</a> at the University of Oxford and Prof. <a href="https://www.cst.cam.ac.uk/people/pl219">Pietro Liò</a> at the University of Cambridge, subject to their interest and availability.</p>
-  <p>If you are interested, please email me at <a href="mailto:jy2209@bath.ac.uk">jy2209@bath.ac.uk</a> with a brief introduction, your CV, and what you would like to work on. Visitors can also include their proposed visit dates.</p>
+  <h2 id="students-and-visitors-heading">Student projects and research visits</h2>
+  <p>I welcome master’s students, PhD students and visiting researchers for in-person projects in Bath’s Department of Computer Science.</p>
+  <p>Please include a brief introduction, your CV and a project idea. Visitors can also suggest dates.</p>
 </section>
 
 <section class="opportunities-students" aria-labelledby="current-students-heading">
-  <h2 id="current-students-heading">For current students at Oxford or Bath</h2>
-  <p>If you have a strong academic record with grades among the highest in your cohort and are interested in a thesis project with the aim of publishing at a top conference, please use the email address for your university:</p>
-  <ul>
-    <li><strong>Oxford:</strong> <a href="mailto:jialin.yu@eng.ox.ac.uk">jialin.yu@eng.ox.ac.uk</a></li>
-    <li><strong>Bath:</strong> <a href="mailto:jy2209@bath.ac.uk">jy2209@bath.ac.uk</a></li>
-  </ul>
+  <h2 id="current-students-heading">Thesis projects for current Oxford and Bath students</h2>
+  <p>Please get in touch if your grades are among the highest in your cohort and you aim to publish at a top conference.</p>
 </section>
+
+<p class="opportunities-reply-note">If you don’t hear back, our research interests may not align at the moment.</p>

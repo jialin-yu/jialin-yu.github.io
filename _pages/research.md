@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Research
+meta_description: Explore Jialin Yu’s research on statistical foundations, generalisation, reliable AI and scientific discovery, with selected publications.
 permalink: /research/
 nav: true
 nav_order: 6
@@ -8,24 +9,29 @@ nav_order: 6
 
 <style>
 .research-intro {
-  max-width: 48rem;
   line-height: 1.7;
-  margin-bottom: 0.8rem;
+  margin-bottom: 1.35rem;
 }
 
 .research-questions {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.25rem;
 }
 
 .research-question {
   background: var(--research-topic-bg);
   border-left: 4px solid var(--research-topic-accent);
   border-radius: 0.3rem;
-  min-height: 7rem;
   padding: 0.85rem 1rem;
+}
+
+.research-question:hover,
+.research-question:focus-visible {
+  outline: 2px solid var(--research-topic-accent);
+  outline-offset: 2px;
+  text-decoration: none;
 }
 
 .research-question-label {
@@ -43,11 +49,12 @@ nav_order: 6
   display: block;
   font-size: 0.96rem;
   line-height: 1.5;
+  text-wrap: balance;
 }
 
-.research-topic--alignment {
-  --research-topic-bg: #eef0ff;
-  --research-topic-accent: #6256a8;
+.research-topic--learning {
+  --research-topic-bg: var(--global-code-bg-color);
+  --research-topic-accent: var(--global-theme-color);
 }
 
 .research-topic--reliability {
@@ -58,11 +65,6 @@ nav_order: 6
 .research-topic--foundations {
   --research-topic-bg: #fff2e2;
   --research-topic-accent: #945b1a;
-}
-
-html[data-theme="dark"] .research-topic--alignment {
-  --research-topic-bg: #29283c;
-  --research-topic-accent: #bdb4fa;
 }
 
 html[data-theme="dark"] .research-topic--reliability {
@@ -76,23 +78,28 @@ html[data-theme="dark"] .research-topic--foundations {
 }
 
 .research-theme {
-  border-top: 1px solid var(--global-divider-color);
-  margin-top: 1.8rem;
-  padding-top: 1.35rem;
+  margin-top: 2rem;
+}
+
+.research-theme h2,
+.research-future h2 {
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 0.8rem;
 }
 
 .research-theme h2 {
   background: var(--research-topic-bg);
   border-left: 4px solid var(--research-topic-accent);
   border-radius: 0.3rem;
-  font-size: 1.45rem;
-  margin-bottom: 0.8rem;
   padding: 0.45rem 0.85rem;
 }
 
-.research-theme > p {
-  max-width: 48rem;
+.research-theme > p,
+.research-future > p {
+  line-height: 1.6;
   margin-bottom: 0.85rem;
+  text-wrap: pretty;
 }
 
 .research-papers {
@@ -104,77 +111,95 @@ html[data-theme="dark"] .research-topic--foundations {
 
 .research-papers li {
   margin-bottom: 0.4rem;
+  text-wrap: pretty;
 }
 
 .research-paper-note {
   color: var(--global-text-color-light);
 }
 
+.research-future {
+  border-top: 1px solid var(--global-divider-color);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+}
+
 .research-footer {
   border-top: 1px solid var(--global-divider-color);
   margin-top: 1.8rem;
   padding-top: 1rem;
+  font-size: 0.94rem;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
   .research-questions {
     grid-template-columns: 1fr;
     gap: 0.55rem;
   }
 
   .research-question {
-    min-height: 0;
+    padding: 0.7rem 0.85rem;
+  }
+
+  .research-question-label {
+    margin-bottom: 0.2rem;
   }
 }
 </style>
 
-<p class="research-intro">My research focuses on three questions:</p>
+<p class="research-intro">My research investigates how AI systems learn, generalise and reason beyond their observed experience. I am particularly interested in the role of <strong>structural knowledge</strong> in enabling <strong>reliable generalisation</strong>. My long-term goal is to develop AI systems that can autonomously discover, validate and reuse knowledge, with a particular focus on <strong>scientific discovery and reasoning</strong>.</p>
 
-<div class="research-questions">
-  <div class="research-question research-topic--alignment">
-    <span class="research-question-label">AI Alignment</span>
-    <span class="research-question-text">How do AI systems learn to generalise?</span>
-  </div>
-  <div class="research-question research-topic--reliability">
-    <span class="research-question-label">Reliable AI &amp; Safety</span>
-    <span class="research-question-text">How can capable systems be made reliable and safe?</span>
-  </div>
-  <div class="research-question research-topic--foundations">
+<nav class="research-questions" aria-label="Research themes">
+  <a class="research-question research-topic--foundations" href="#research-foundations">
     <span class="research-question-label">Statistical Foundations for AI</span>
-    <span class="research-question-text">What statistical principles explain and improve their behaviour?</span>
-  </div>
-</div>
+    <span class="research-question-text">What makes extrapolation possible?</span>
+  </a>
+  <a class="research-question research-topic--learning" href="#research-learning">
+    <span class="research-question-label">Learning and Generalisation</span>
+    <span class="research-question-text">How can AI systems learn and exploit reusable structure?</span>
+  </a>
+  <a class="research-question research-topic--reliability" href="#research-reliability">
+    <span class="research-question-label">Reliable AI &amp; Safety</span>
+    <span class="research-question-text">When and how can we trust AI systems?</span>
+  </a>
+</nav>
 
-<section class="research-theme research-topic--alignment" aria-labelledby="research-alignment">
-  <h2 id="research-alignment">AI Alignment</h2>
-  <p>I use alignment in a broad sense: how can we develop models and agents that gain useful capabilities and generalise beyond familiar tasks and environments? My work here spans model adaptation, reasoning, embodied action, and agents that combine evidence and tools to solve complex tasks. Safety can also be part of what a system learns, rather than only an external safeguard.</p>
+<section class="research-theme research-topic--foundations" aria-labelledby="research-foundations">
+  <h2 id="research-foundations">Statistical Foundations for AI</h2>
+  <p>I study the statistical and causal conditions under which knowledge acquired in one setting can be transferred to another. My interests include causal identification, structural assumptions, intervention generalisation and learning under distribution shift.</p>
   <ul class="research-papers">
-    <li><a href="https://arxiv.org/abs/2605.30484">ELAN4D</a> <span class="research-paper-note">— generalisation in vision-language-action models; CoRL 2026.</span></li>
-    <li><a href="https://arxiv.org/abs/2605.24697">The Path Matters</a> <span class="research-paper-note">— a token-commitment policy learned from agreement with final decoded tokens, improving the speed–quality trade-off in diffusion language models; preprint, 2026.</span></li>
-    <li><a href="https://arxiv.org/abs/2606.02747">Plan2Map</a> <span class="research-paper-note">— a document-grounded geospatial agent for planning records; preprint, 2026.</span></li>
+    <li><a href="https://proceedings.mlr.press/v306/yu26bx.html">Causal Fine-Tuning under Latent Confounded Shift</a> <span class="research-paper-note">— causal identification and robust adaptation (ICML&nbsp;2026)</span></li>
+    <li><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/d10c7e24c96db4b222688efd11b02940-Abstract-Conference.html">Structured Learning of Compositional Sequential Interventions</a> <span class="research-paper-note">— learning how intervention effects compose over time (NeurIPS&nbsp;2024)</span></li>
+    <li><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/88139fdcc82fc597090620d77b023282-Abstract-Conference.html">Intervention Generalization: A View from Factor Graph Models</a> <span class="research-paper-note">— predicting the effects of new interventions (NeurIPS&nbsp;2023)</span></li>
+  </ul>
+</section>
+
+<section class="research-theme research-topic--learning" aria-labelledby="research-learning">
+  <h2 id="research-learning">Learning and Generalisation</h2>
+  <p>I investigate how structural knowledge can improve learning and reasoning in foundation models and agents. My work explores representation learning, supervision, post-training and inference strategies that enable generalisation to unfamiliar tasks and environments.</p>
+  <ul class="research-papers">
+    <li><a href="https://arxiv.org/abs/2605.30484">ELAN4D</a> <span class="research-paper-note">— using 3D robot motion to improve generalisation in vision-language-action models (CoRL&nbsp;2026)</span></li>
+    <li><a href="https://arxiv.org/abs/2605.24697">The Path Matters</a> <span class="research-paper-note">— faster diffusion decoding with a commit policy learnt from agreement with final tokens (ICLR&nbsp;2027)</span></li>
+    <li><a href="https://arxiv.org/abs/2606.02747">Plan2Map</a> <span class="research-paper-note">— a geospatial agent that reconstructs boundaries from planning records (AAAI&nbsp;2027)</span></li>
   </ul>
 </section>
 
 <section class="research-theme research-topic--reliability" aria-labelledby="research-reliability">
   <h2 id="research-reliability">Reliable AI &amp; Safety</h2>
-  <p>Capability alone does not make an AI system trustworthy. I study how to measure uncertainty, detect failures, evaluate systems when human verification is difficult, and make model and agent behaviour more stable and controllable. Much of this work starts with an existing system and adds calibration, monitoring, or practical safeguards.</p>
+  <p>I study how to evaluate and improve the reliability and safety of AI systems, particularly under changing conditions and limited human oversight. My interests include uncertainty quantification, failure detection, calibration and interventions in model and agent behaviour.</p>
   <ul class="research-papers">
-    <li><a href="https://proceedings.mlr.press/v306/marro26a.html">Benchmarking at the Edge of Comprehension</a> <span class="research-paper-note">— evaluation with humans as bounded verifiers; ICML 2026.</span></li>
-    <li><a href="https://arxiv.org/abs/2608.01460">Conformalized Large Language Models under Configuration Shift</a> <span class="research-paper-note">— calibration under changing inference settings; EMNLP 2026.</span></li>
-    <li><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/10272bfd0371ef960ec557ed6c866058-Abstract-Conference.html">TraceDet</a> <span class="research-paper-note">— hallucination detection in diffusion language models; ICLR 2026.</span></li>
-    <li><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/a79875cc0d046ce7ce65f03f3affaa9e-Abstract-Conference.html">BiasBusters</a> <span class="research-paper-note">— tool-selection bias in agents; ICLR 2026.</span></li>
-    <li><a href="https://arxiv.org/abs/2602.00388">Safer by Diffusion, Broken by Context</a> <span class="research-paper-note">— safety failure modes in diffusion language models; ICML 2026 workshop.</span></li>
+    <li><a href="https://proceedings.mlr.press/v306/marro26a.html">Benchmarking at the Edge of Comprehension</a> <span class="research-paper-note">— evaluating AI when people struggle to verify its answers (ICML&nbsp;2026)</span></li>
+    <li><a href="https://arxiv.org/abs/2608.01460">Conformalized Large Language Models under Configuration Shift</a> <span class="research-paper-note">— calibration under changing inference settings (EMNLP&nbsp;2026)</span></li>
+    <li><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/10272bfd0371ef960ec557ed6c866058-Abstract-Conference.html">TraceDet</a> <span class="research-paper-note">— hallucination detection in diffusion language models (ICLR&nbsp;2026)</span></li>
+    <li><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/a79875cc0d046ce7ce65f03f3affaa9e-Abstract-Conference.html">BiasBusters</a> <span class="research-paper-note">— how tool descriptions bias an agent’s choices (ICLR&nbsp;2026)</span></li>
+    <li><a href="https://arxiv.org/abs/2612.13589">ReTrace</a> <span class="research-paper-note">— reducing hallucinations in diffusion language models through trajectory search (AAAI&nbsp;2027)</span></li>
   </ul>
 </section>
 
-<section class="research-theme research-topic--foundations" aria-labelledby="research-foundations">
-  <h2 id="research-foundations">Statistical Foundations for AI</h2>
-  <p>I develop causal and statistical approaches to understand and improve learning under shifts, interventions, and uncertainty. This includes identifying when generalisation is possible and translating structural assumptions into better learning methods.</p>
-  <ul class="research-papers">
-    <li><a href="https://proceedings.mlr.press/v306/yu26bx.html">Causal Fine-Tuning under Latent Confounded Shift</a> <span class="research-paper-note">— causal identification and robust adaptation; ICML 2026.</span></li>
-    <li><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/d10c7e24c96db4b222688efd11b02940-Abstract-Conference.html">Structured Learning of Compositional Sequential Interventions</a> <span class="research-paper-note">— compositional intervention learning; NeurIPS 2024.</span></li>
-    <li><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/88139fdcc82fc597090620d77b023282-Abstract-Conference.html">Intervention Generalization: A View from Factor Graph Models</a> <span class="research-paper-note">— identifying outcomes under new interventions; NeurIPS 2023.</span></li>
-  </ul>
+<section class="research-future" aria-labelledby="research-discovery">
+  <h2 id="research-discovery">AI for Scientific Discovery</h2>
+  <p>When several explanations fit the same evidence, which experiment should a scientific agent choose next? I study how agents can infer causal structure from scientific records and distinguish between competing mechanisms with a limited experimental budget.</p>
+  {% include phd_opening.liquid location="research" %}
 </section>
 
-<p class="research-footer">This page highlights work connected to my current research themes; for a full and continually updated publication list, please visit my <a href="https://scholar.google.com/citations?user=L8tFzjgAAAAJ&amp;hl=en">Google Scholar</a> profile.</p>
+<p class="research-footer">For a full list of publications, see my <a href="https://scholar.google.com/citations?user=L8tFzjgAAAAJ&amp;hl=en">Google Scholar</a> profile.</p>
